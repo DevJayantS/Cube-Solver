@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Rubik's Cube Solver | C++ Kociemba Two-Phase</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </span>
+        <div>
+          <h1>Rubik's Cube Solver</h1>
+          <p class="subtitle">Interactive HTML/CSS/JS frontend powered by a C++ Kociemba Two-Phase backend</p>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="main-content" class="workspace">
+    <!-- Left / Top Stage: 3D Cube + Playback -->
+    <section class="panel stage-panel" aria-labelledby="stage-heading">
+      <div class="panel-header">
+        <h2 id="stage-heading">3D Cube Preview</h2>
+      </div>
+
+      <div class="cube-viewport" id="cube-viewport" tabindex="0" role="region" aria-label="Interactive 3D Rubik's cube. Drag to rotate view, or use arrow keys.">
+        <div class="cube-scene" id="cube-scene">
+          <div class="cube-assembly" id="cube-assembly"></div>
+        </div>
+      </div>
+
+      <!-- Primary Actions -->
+      <div class="primary-actions" role="group" aria-label="Cube actions">
+        <button type="button" id="scramble-btn" class="btn btn-secondary">Scramble</button>
+        <button type="button" id="solve-btn" class="btn btn-primary">Solve Cube</button>
+        <button type="button" id="reset-btn" class="btn btn-ghost">Reset Solved</button>
+      </div>
+
+      <!-- Solution Playback Panel -->
+      <section class="solution-box" aria-labelledby="solution-heading">
+        <div class="solution-header">
+          <h3 id="solution-heading">Solution</h3>
+          <div id="solution-meta" class="solution-meta" hidden>
+            <span id="meta-moves" class="meta-chip">0 moves</span>
+            <span id="meta-time" class="meta-chip">0.0 ms</span>
+          </div>
+        </div>
+
+        <div class="playback-controls" role="group" aria-label="Solution playback controls">
+          <button type="button" id="step-start-btn" class="btn btn-secondary" disabled>⏮ Start</button>
+          <button type="button" id="step-prev-btn" class="btn btn-secondary" disabled>◀ Prev</button>
+          <button type="button" id="play-pause-btn" class="btn btn-primary" disabled>▶ Play</button>
+          <button type="button" id="step-next-btn" class="btn btn-secondary" disabled>Next ▶</button>
+          <button type="button" id="step-end-btn" class="btn btn-secondary" disabled>End ⏭</button>
+        </div>
+
+        <ol id="solution-steps" class="solution-steps" aria-label="Solution move sequence">
+          <li class="empty-steps">No active solution yet.</li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- Right Stage: 2D Net & Manual Moves -->
+    <section class="panel editor-panel" aria-labelledby="editor-heading">
+      <div class="panel-header">
+        <h2 id="editor-heading">2D Net &amp; Manual Moves</h2>
+        <span id="solved-badge" class="solved-badge" data-solved="true">Solved</span>
+      </div>
+
+      <!-- 2D Unfolded Cube Net -->
+      <div class="net-wrapper">
+        <div id="cube-net" class="cube-net" role="group" aria-label="Unfolded 2D Rubik's cube"></div>
+      </div>
+
+      <!-- Manual Turns -->
+      <section class="manual-section" aria-labelledby="manual-heading">
+        <h3 id="manual-heading" class="section-label">Manual Moves</h3>
+        <div id="move-buttons" class="move-grid" role="group" aria-label="Face rotation buttons"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Crafted by <strong>Jayant Singh</strong></p>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "rubiks-cube-solver",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "sh scripts/build-vercel.sh"
+  }
+}
